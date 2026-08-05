@@ -5,3 +5,7 @@ author = "timotheosf"
 maintainer = "timoteo.fassoni@ufv.br"
 copyright = "Copyright 2026, timotheosf"
 
+[[test]]
+name = "simple_pendulum"
+source-dir = "test"
+main = "check_tao.f90"
