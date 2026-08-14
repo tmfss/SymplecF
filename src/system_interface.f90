@@ -37,6 +37,9 @@ implicit none
 
         generic :: get_dq => get_dq_current_state , get_dq_at_state
         generic :: get_dp => get_dp_current_state , get_dp_at_state
+
+        procedure, private :: eval_henon
+        procedure :: poincare_crossing => get_poincare_crossing
         
     end type
 
@@ -135,5 +138,63 @@ pure function get_dp_at_state( this , state_q , state_p ) result( dot_something 
     endif
 end function 
 
+
+    !> Encontra o cruzamento exato com a seção de Poincaré usando RK4 espacial
+    subroutine get_poincare_crossing(this, q_old, p_old, sec_idx, sec_val, q_cross, p_cross)
+        class(system_t), intent(in) :: this
+        real(dp), intent(in)  :: q_old(:), p_old(:)
+        integer(i4), intent(in) :: sec_idx
+        real(dp), intent(in)  :: sec_val
+        real(dp), intent(out) :: q_cross(:), p_cross(:)
+
+        real(dp) :: h
+        real(dp), allocatable :: kq1(:), kp1(:), kq2(:), kp2(:)
+        real(dp), allocatable :: kq3(:), kp3(:), kq4(:), kp4(:)
+        real(dp), allocatable :: q_tmp(:), p_tmp(:)
+        integer(i4) :: dim
+
+        dim = this%degrees_of_freedom
+        allocate(kq1(dim), kp1(dim), kq2(dim), kp2(dim))
+        allocate(kq3(dim), kp3(dim), kq4(dim), kp4(dim))
+        allocate(q_tmp(dim), p_tmp(dim))
+
+        
+        h = sec_val - q_old(sec_idx)
+
+        call this%eval_henon(q_old, p_old, sec_idx, kq1, kp1)
+        q_tmp = q_old + 0.5_dp * h * kq1
+        p_tmp = p_old + 0.5_dp * h * kp1
+        call this%eval_henon(q_tmp, p_tmp, sec_idx, kq2, kp2)
+        q_tmp = q_old + 0.5_dp * h * kq2
+        p_tmp = p_old + 0.5_dp * h * kp2
+        call this%eval_henon(q_tmp, p_tmp, sec_idx, kq3, kp3)
+        q_tmp = q_old + h * kq3
+        p_tmp = p_old + h * kp3
+        call this%eval_henon(q_tmp, p_tmp, sec_idx, kq4, kp4)
+
+        q_cross = q_old + (h / 6.0_dp) * (kq1 + 2.0_dp*kq2 + 2.0_dp*kq3 + kq4)
+        p_cross = p_old + (h / 6.0_dp) * (kp1 + 2.0_dp*kp2 + 2.0_dp*kp3 + kp4)
+
+        q_cross(sec_idx) = sec_val
+    end subroutine get_poincare_crossing
+
+    !> Rotina auxiliar que converte as derivadas temporais em espaciais
+    subroutine eval_henon(this, q, p, sec_idx, dq_out, dp_out)
+        class(system_t), intent(in) :: this
+        real(dp), intent(in)  :: q(:), p(:)
+        integer(i4), intent(in) :: sec_idx
+        real(dp), intent(out) :: dq_out(:), dp_out(:)
+        
+        real(dp), allocatable :: vel_q(:), vel_p(:)
+        real(dp) :: q_dot_k
+        integer(i4) :: dim
+        dim = this%degrees_of_freedom
+        allocate(vel_q(dim), vel_p(dim))
+        vel_q = this%get_dp(q, p)
+        vel_p = -this%get_dq(q, p) 
+        q_dot_k = vel_q(sec_idx)
+        dq_out = vel_q / q_dot_k
+        dp_out = vel_p / q_dot_k
+    end subroutine eval_henon
 
 end module symplecf_system_mod
