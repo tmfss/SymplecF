@@ -15,7 +15,7 @@ program pendulum_flip_map
 
     ! Variáveis do sistema e integrador
     type(system_t), target :: sys
-    type(forestruth4_t)    :: integrator
+    type(fr4_t)    :: integrator
     
     ! Variáveis de controle
     integer :: i, j, step, max_steps
