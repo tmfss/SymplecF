@@ -5,6 +5,9 @@ author = "timotheosf"
 maintainer = "timoteo.fassoni@ufv.br"
 copyright = "Copyright 2026, timotheosf"
 
+[build]
+auto-tests = false
+
 [[test]]
 name = "test_tao"
 source-dir = "test"
