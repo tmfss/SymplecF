@@ -5,9 +5,9 @@ program pendulum_flip_map
     implicit none
 
     real(dp), parameter :: PI = 3.14159265358979323846_dp
-    integer,  parameter :: N_GRID = 5000
+    integer,  parameter :: N_GRID = 100
     real(dp), parameter :: DT = 0.05_dp
-    real(dp), parameter :: MAX_TIME = 500.0_dp
+    real(dp), parameter :: MAX_TIME = 50.0_dp
     real(dp), parameter :: E_SEPARATRIX = 1.0_dp
 
     type(system_t), target :: sys
@@ -21,7 +21,7 @@ program pendulum_flip_map
     dp_grid   = (2.0_dp * PI) / real(N_GRID - 1, dp)
     max_steps = int(MAX_TIME / DT)
 
-    open(newunit=file_unit, file='pendulum_flip_map.dat', status='replace')
+    open(newunit=file_unit, file='data/pendulum_flip_map.dat', status='replace')
     write(file_unit, '(A)') '# theta_0        p_0              time2flip'
 
     print *, "Starting phase space scan (Forest-Ruth)..."
