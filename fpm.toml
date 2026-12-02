@@ -1,9 +1,9 @@
 name = "SymplecF"
 version = "0.1.0"
 license = "license"
-author = "timotheosf"
+author = "tmfss"
 maintainer = "timoteo.fassoni@ufv.br"
-copyright = "Copyright 2026, timotheosf"
+copyright = "Copyright 2026, tmfss"
 
 [build]
 auto-tests = false
