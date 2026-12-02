@@ -14,3 +14,23 @@ main = "check_tao.f90"
 name = "test_fr4"
 source-dir = "test"
 main = "check_pendulum.f90"
+
+[[test]]
+name = "dp_trajectory"
+source-dir = "test"
+main = "test_dp_trajectory.f90"
+
+[[test]]
+name = "dp_position_map"
+source-dir = "test"
+main = "test_dp_position_map.f90"
+
+[[test]]
+name = "dp_momentum_map"
+source-dir = "test"
+main = "test_dp_momentum_map.f90"
+
+[[test]]
+name = "dp_poincare"
+source-dir = "test"
+main = "test_dp_poincare.f90"
