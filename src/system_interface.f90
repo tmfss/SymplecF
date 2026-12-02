@@ -13,17 +13,17 @@ implicit none
 
     !> Interface for a given system
     type :: system_t
+    
         integer(i4) :: degrees_of_freedom
         real(dp), allocatable :: q(:) , q_0(:)
         real(dp), allocatable :: p(:) , p_0(:)
 
+        !> Deferred procedures for binding the forces in symplect notation
         procedure(generic_force), private, pointer, nopass :: dot_q => null()
         procedure(generic_force), private, pointer, nopass :: dot_p => null()
 
     contains
-        !> Deferred procedures for binding the forces in symplect notation
-
-
+        
         procedure, private :: allocate_system_variables
         procedure, private :: bind_q_force
         procedure, private :: bind_p_force
@@ -139,7 +139,7 @@ pure function get_dp_at_state( this , state_q , state_p ) result( dot_something 
 end function 
 
 
-    !> Encontra o cruzamento exato com a seção de Poincaré usando RK4 espacial
+    !> Get the point (q,p) at exact crossing times in the Poincare sections
     subroutine get_poincare_crossing(this, q_old, p_old, sec_idx, sec_val, q_cross, p_cross)
         class(system_t), intent(in) :: this
         real(dp), intent(in)  :: q_old(:), p_old(:)
@@ -178,7 +178,7 @@ end function
         q_cross(sec_idx) = sec_val
     end subroutine get_poincare_crossing
 
-    !> Rotina auxiliar que converte as derivadas temporais em espaciais
+    !> Henon's trick to locate exact crossing times
     subroutine eval_henon(this, q, p, sec_idx, dq_out, dp_out)
         class(system_t), intent(in) :: this
         real(dp), intent(in)  :: q(:), p(:)
