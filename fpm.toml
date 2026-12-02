@@ -6,6 +6,11 @@ maintainer = "timoteo.fassoni@ufv.br"
 copyright = "Copyright 2026, timotheosf"
 
 [[test]]
-name = "simple_pendulum"
+name = "test_tao"
 source-dir = "test"
 main = "check_tao.f90"
+
+[[test]]
+name = "test_fr4"
+source-dir = "test"
+main = "check_pendulum.f90"
