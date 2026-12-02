@@ -26,7 +26,7 @@ program test_dp_poincare
         E = E_levels(i)
         p2_max = sqrt(2.0_dp * (E + 3.0_dp))
 
-        write(filename, '("test_dp_poincare_E",I0,".dat")') i
+        write(filename, '("data/test_dp_poincare_E",I0,".dat")') i
         open(newunit=file_unit, file=filename, status='replace')
         write(file_unit, '("# Energy: ", F8.3)') E
         write(file_unit, '("# Traj_ID     q2_cross            p2_cross")')

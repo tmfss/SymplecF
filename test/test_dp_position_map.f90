@@ -23,7 +23,7 @@ program test_dp_position_map
     max_steps = int(MAX_TIME / DT)
     allocate(q_diff(2), p_diff(2))
 
-    open(newunit=map_unit, file='test_dp_position_map.dat', status='replace')
+    open(newunit=map_unit, file='data/test_dp_position_map.dat', status='replace')
     write(map_unit, '(A)') '# th1_0       th2_0       t_flip      MLE_Lyapunov'
 
     print *, "Running position-space scan (", N_GRID, "x", N_GRID, ")..."

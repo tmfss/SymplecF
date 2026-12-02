@@ -23,7 +23,7 @@ program test_dp_momentum_map
     dp_grid = (2.0_dp * PI) / real(N_GRID - 1, dp)
     allocate(q_diff(2), p_diff(2))
 
-    open(newunit=map_unit, file='test_dp_momentum_map.dat', status='replace')
+    open(newunit=map_unit, file='data/test_dp_momentum_map.dat', status='replace')
     write(map_unit, '(A)') '# p1_0          p2_0          t_flip        MLE_Lyapunov'
 
     print *, "Running momentum-space scan (", N_GRID, "x", N_GRID, ")..."

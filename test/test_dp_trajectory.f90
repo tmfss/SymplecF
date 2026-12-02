@@ -18,7 +18,7 @@ program test_dp_trajectory
 
     max_steps = int(MAX_TIME / DT)
 
-    open(newunit=traj_unit, file='test_dp_trajectory.dat', status='replace')
+    open(newunit=traj_unit, file='data/test_dp_trajectory.dat', status='replace')
     write(traj_unit, '(A)') '# t       th1       th2'
 
     print *, "Running double pendulum trajectory test..."
