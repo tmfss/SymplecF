@@ -11,6 +11,8 @@
   </figure>
 </div>
 
+> This repository was developed for a short course on *Introduction to Chaotic Systems* taught to undergraduate Physics students at the Universidade Federal de Viçosa (UFV). The [lecture notes](https://chaosminicurse.tmfss.net/) (in Portuguese) and the [course repository](https://github.com/tmfss/ChaoticSystems) are publicly available.
+
 ## Why Symplectic Integration?
 
 Standard explicit ODE solvers (such as Runge–Kutta) do not preserve the geometric structure of Hamiltonian phase space, introducing spurious energy drift over long-time integrations of chaotic systems.
@@ -146,6 +148,8 @@ SymplecF/
 ```
 
 ### Running Tests & Plots
+
+Run the shell script `run_tests.sh`, or execute the steps explicitly:
 
 ```bash
 fpm test --profile release
