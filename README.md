@@ -1,6 +1,6 @@
 # SymplecF 🌌
 
-[![Fortran Package Manager](https://img.shields.io/badge/fpm-ready-green.svg)](https://fpm.fortran-lang.org/)
+[![Fortran Package Manager](https://img.shields.io/badge/fpm-ready-green.svg)](https://fpm.fortran-lang.org/) [![License: GPL v2](https://img.shields.io/badge/License-GPL%20v2-blue.svg)](https://www.gnu.org/licenses/old-licenses/gpl-2.0.en.html)
 
 **SymplecF** is a Modern Fortran library of symplectic integrators for separable and non-separable Hamiltonian flows.
 

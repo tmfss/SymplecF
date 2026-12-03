@@ -1,6 +1,6 @@
 name = "SymplecF"
 version = "0.1.0"
-license = "license"
+license = "GPL-2.0"
 author = "tmfss"
 maintainer = "timoteo.fassoni@ufv.br"
 copyright = "Copyright 2026, tmfss"
